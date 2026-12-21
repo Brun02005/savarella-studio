@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Savarella Studio — Diseño gráfico y video con IA</title>
+  <meta name="description" content="Estudio de diseño gráfico y producción de video con IA. Identidad visual, campañas y contenido para redes. Conocé los trabajos de Savarella Studio.">
+  <meta property="og:title" content="Savarella Studio — Diseño gráfico y video con IA">
+  <meta property="og:description" content="Identidad visual, campañas y contenido para redes. Conocé el trabajo del estudio.">
+  <meta name="theme-color" content="#f8f8f5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44'%3E%3Crect width='48' height='44' rx='9' fill='%23ff501b'/%3E%3Cpath transform='translate(4 5) scale(.77)' d='M51 1H20C10 1 6 7 4 15L2.5 21H33l7.5-7.5H16l2.5-2.5h22.5ZM1 43h31c10 0 14-6 16-14l1.5-6H19l-7.5 7.5H36L33.5 33H11Z'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body id="inicio">
+<svg xmlns="http://www.w3.org/2000/svg" class="simbolos" aria-hidden="true">
+  <symbol id="marca" viewBox="0 0 52 44">
+    <path fill="currentColor" d="M51 1H20C10 1 6 7 4 15L2.5 21H33l7.5-7.5H16l2.5-2.5h22.5ZM1 43h31c10 0 14-6 16-14l1.5-6H19l-7.5 7.5H36L33.5 33H11Z"/>
+  </symbol>
+  <symbol id="sol" viewBox="0 0 100 100">
+    <path stroke="currentColor" stroke-width="12.5" d="M50 0v100M0 50h100M25 6.7l50 86.6M6.7 25l86.6 50M75 6.7l-50 86.6M93.3 25l-86.6 50"/>
+  </symbol>
+  <symbol id="flecha" viewBox="0 0 24 24">
+    <path d="M3 12h17M12 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5 20 12 7 19.5Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="banda">
+  <a class="logo" href="#inicio"><svg aria-hidden="true"><use href="#marca"/></svg>Savarella Studio</a>
+  <nav id="menu" aria-label="Principal">
+    <a href="#trabajos">Trabajos</a><a href="#servicios">Servicios</a><a href="#proceso">Proceso</a>
+  </nav>
+  <a class="boton contacto" href="#contacto">Hablemos <svg class="diagonal" aria-hidden="true"><use href="#flecha"/></svg></a>
+  <button class="hamburguesa" aria-label="Menú" aria-expanded="false" aria-controls="menu"><span></span></button>
+</header>
+<main>
+  <section class="portada banda" aria-labelledby="nombre">
+    <div class="intro">
+      <h1 id="nombre">Savarella<br>Studio<svg aria-hidden="true" class="estrella"><use href="#sol"/></svg></h1>
+      <p>Diseño gráfico y videos con IA para marcas que quieren una identidad propia.</p>
+      <div class="acciones">
+        <a class="boton" href="#trabajos">Ver trabajos <svg class="abajo" aria-hidden="true"><use href="#flecha"/></svg></a>
+        <button id="reel" hidden><span class="circulo"><svg aria-hidden="true"><use href="#play"/></svg></span>Ver reel</button>
+      </div>
+    </div>
+    <figure aria-label="Serie de esculturas digitales de Savarella">
+      <div id="escultura">
+        <img fetchpriority="high" src="assets/nudo.webp" alt="Nudo de cromo líquido con reflejos naranja" width="1500" height="1325" draggable="false">
+      </div>
+      <figcaption>
+        <button id="movimiento" class="circulo" aria-label="Pausar animación">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="3.5" d="M8 4v16M16 4v16"/><use href="#play"/></svg>
+        </button>
+        <span class="cuenta" aria-live="polite" aria-atomic="true"><span id="numero">01</span><span class="trazo"></span>03</span>
+        <button class="circulo" id="anterior" aria-label="Escultura anterior"><svg class="izquierda" aria-hidden="true"><use href="#flecha"/></svg></button>
+        <button class="circulo" id="siguiente" aria-label="Escultura siguiente"><svg aria-hidden="true"><use href="#flecha"/></svg></button>
+      </figcaption>
+    </figure>
+  </section>
+  <section id="trabajos" class="banda seccion">
+    <div class="cabecera">
+      <h2>Trabajos seleccionados<sup id="cantidad"></sup></h2>
+      <div id="filtros" role="group" aria-label="Filtrar por categoría"></div>
+    </div>
+    <div id="grilla"></div>
+    <template id="identidad">
+      <button class="obra" aria-label="Ver identidad visual de Savarella Studio">
+        <span class="tapa afiche" aria-hidden="true">
+          <span class="impreso">
+            <span class="membrete">Savarella Studio<svg><use href="#sol"/></svg></span>
+            <svg class="s"><use href="#marca"/></svg>
+            <span class="pie-afiche">Identidad visual<span>SS—01</span></span>
+          </span>
+          <span class="circulo"><svg class="diagonal"><use href="#flecha"/></svg></span>
+        </span>
+        <span class="titulo">Savarella Studio</span><small>Identidad visual</small>
+      </button>
+    </template>
+  </section>
+  <section id="servicios" class="banda seccion columnas">
+    <h2>Servicios</h2>
+    <div class="lista">
+      <details open>
+        <summary>Identidad visual</summary>
+        <p>Diseño el logo, la paleta y el sistema tipográfico de tu marca. Te entrego una guía para aplicarlos en tus piezas gráficas y digitales.</p>
+      </details>
+      <details>
+        <summary>Campañas y anuncios</summary>
+        <p>Desarrollo la idea visual de la campaña y la adapto a piezas gráficas y spots cortos, con distintas aperturas para probar en tus anuncios.</p>
+      </details>
+      <details>
+        <summary>Contenido para redes</summary>
+        <p>Armo una línea gráfica para tus publicaciones, desde carruseles y portadas hasta videos verticales para Reels, TikTok y Shorts.</p>
+      </details>
+      <details>
+        <summary>Video con IA</summary>
+        <p>Creo personajes que mantienen su aspecto entre escenas y muestro tu producto en lugares que serían difíciles de filmar. Me ocupo del guion, la animación, la edición y el sonido.</p>
+      </details>
+    </div>
+  </section>
+  <section id="proceso" class="banda seccion columnas">
+    <div>
+      <h2>Cómo trabajamos</h2>
+      <div class="revelado">
+        <img loading="lazy" src="assets/orbita.webp" alt="Escultura de cromo en forma de estrella">
+        <span class="grano"></span>
+        <span class="separador"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4" stroke="currentColor" fill="none" stroke-width="2"/></svg></span>
+        <input id="paso" aria-label="Del ruido a la imagen" type="range" min="0" max="100" value="45">
+      </div>
+    </div>
+    <ol>
+      <li><h3>La idea</h3><p>Me contás qué querés comunicar, a quién y dónde se va a ver la pieza. Definimos el alcance y los formatos.</p></li>
+      <li><h3>Dirección visual</h3><p>Te muestro referencias, colores y primeras composiciones para elegir el rumbo juntos.</p></li>
+      <li><h3>Producción</h3><p>Diseño las piezas. Si hay video, preparo las escenas, el montaje y el sonido. Revisamos una primera versión.</p></li>
+      <li><h3>Entrega</h3><p>Con los ajustes hechos, te envío los archivos finales organizados por formato y listos para publicar.</p></li>
+    </ol>
+  </section>
+  <section id="contacto" class="banda seccion">
+    <p>Contame qué tenés en mente.</p>
+    <h2>Hablemos<svg aria-hidden="true" class="estrella"><use href="#sol"/></svg></h2>
+    <div id="vias"></div>
+  </section>
+</main>
+<footer class="banda">
+  <span>© <span id="anio">2026</span> Savarella Studio</span>
+  <a href="#inicio">Volver arriba <svg class="arriba" aria-hidden="true"><use href="#flecha"/></svg></a>
+</footer>
+<dialog id="visor" aria-labelledby="vtitulo">
+  <div class="ficha">
+    <div><h2 id="vtitulo"></h2><p id="vtexto"></p></div>
+    <button id="cerrar" class="circulo" aria-label="Cerrar"><svg aria-hidden="true" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" d="m5 5 14 14M5 19 19 5"/></svg></button>
+  </div>
+  <div id="marco"></div>
+</dialog>
+<script src="contenido.js"></script>
+<script src="sitio.js"></script>
+<script src="cromo.js"></script>
+</body>
+</html>
