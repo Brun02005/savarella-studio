@@ -100,7 +100,7 @@ function enlace(url) {
 
 // La pieza de identidad es parte del sitio. Los videos se administran desde el panel.
 const identidad = { titulo: 'Savarella Studio', categoria: 'Identidad', descripcion: 'Identidad del estudio. El símbolo parte de la S de Savarella, dividida en dos trazos que sugieren movimiento.' };
-const lista = [identidad, ...videos];
+let lista, enVisor;
 function tarjeta(v) {
   if (v === identidad) {
     const obra = $('identidad').content.firstElementChild.cloneNode(true);
@@ -139,6 +139,7 @@ function tarjeta(v) {
     }
     n.addEventListener('pointerenter', () => {
       timer = setTimeout(() => {
+        if (!n.isConnected) return;
         previa = el('video', { src: v.archivo, muted: true, loop: true, playsInline: true });
         previa.onplaying = () => { if (previa) tapa.insertBefore(previa, boton); };
         previa.play().catch(() => {});
@@ -151,25 +152,37 @@ function tarjeta(v) {
 }
 function mostrar(cat) {
   const seleccion = lista.filter(v => !cat || v.categoria === cat);
+  $('grilla').querySelectorAll('video').forEach(v => v.pause());
   $('grilla').replaceChildren(...seleccion.map(tarjeta));
   $('cantidad').textContent = '(' + String(seleccion.length).padStart(2, '0') + ')';
   for (const b of $('filtros').children) b.setAttribute('aria-pressed', b.value === cat);
 }
-const cats = [...new Set(lista.map(v => v.categoria).filter(Boolean))];
-if (cats.length > 1) $('filtros').append(...['', ...cats].map(c => {
-  const b = el('button', { value: c, textContent: c || 'Todos' });
-  b.onclick = () => mostrar(c);
-  return b;
-}));
-mostrar('');
-
-const destacado = videos.find(v => v.destacado && v.archivo);
-if (destacado) {
-  $('reel').hidden = false;
-  $('reel').onclick = () => abrir(destacado);
+function actualizarVideos(videos) {
+  lista = [identidad, ...videos];
+  const activo = $('filtros').querySelector('[aria-pressed=true]')?.value;
+  const cats = [...new Set(lista.map(v => v.categoria).filter(Boolean))];
+  const opciones = cats.length > 1 ? ['', ...cats] : [];
+  $('filtros').replaceChildren(...opciones.map(c => {
+    const b = el('button', { value: c, textContent: c || 'Todos' });
+    b.onclick = () => mostrar(c);
+    return b;
+  }));
+  mostrar(opciones.includes(activo) ? activo : '');
+  const destacado = videos.find(v => v.destacado && v.archivo);
+  $('reel').hidden = !destacado;
+  $('reel').onclick = destacado ? () => abrir(destacado) : null;
+  if (enVisor && enVisor !== identidad && $('visor').open) {
+    const v = videos.find(item => (item.archivo || item.url) === (enVisor.archivo || enVisor.url));
+    if (v) {
+      $('vtitulo').textContent = v.titulo || 'Sin título';
+      $('vtexto').textContent = v.descripcion || '';
+      $('marco').firstElementChild.style.setProperty('--r', FORMATOS[v.formato] || FORMATOS.horizontal);
+    }
+  }
 }
 
 function abrir(v, link = {}) {
+  enVisor = v;
   const visor = $('visor');
   const r = FORMATOS[v.formato] || FORMATOS.horizontal;
   let m;
@@ -197,19 +210,31 @@ $('visor').addEventListener('click', e => { if (e.target === $('visor')) $('viso
 
 /* ---------- Contacto ---------- */
 const usuario = s => encodeURIComponent(s.trim().replace(/^.*\.com\//, '').replace(/^@/, '').replace(/[/?].*$/, ''));
-const vias = [
+const redes = [
   ['email', 'Escribime por mail', s => 'mailto:' + s.trim()],
   ['whatsapp', 'WhatsApp', s => 'https://wa.me/' + s.replace(/\D/g, '')],
   ['instagram', 'Instagram', s => 'https://www.instagram.com/' + usuario(s)],
   ['tiktok', 'TikTok', s => 'https://www.tiktok.com/@' + usuario(s)],
   ['youtube', 'YouTube', s => 'https://www.youtube.com/@' + usuario(s)],
-].filter(([k]) => contacto[k]?.trim());
-$('vias').append(...vias.map(([k, texto, href]) => {
-  const flecha = icono('flecha');
-  flecha.classList.add('diagonal');
-  return el('a', { className: 'boton', href: href(contacto[k]), textContent: texto }, flecha);
-}));
-if (!vias.length) $('vias').textContent = local ? 'Cargá tu mail, WhatsApp y redes en el panel para que aparezcan acá.' : 'Muy pronto, los datos de contacto.';
+];
+function actualizarContacto(contacto) {
+  const vias = redes.filter(([k]) => contacto[k]?.trim());
+  $('vias').replaceChildren(...vias.map(([k, texto, href]) => {
+    const flecha = icono('flecha');
+    flecha.classList.add('diagonal');
+    return el('a', { className: 'boton', href: href(contacto[k]), textContent: texto }, flecha);
+  }));
+  if (!vias.length) $('vias').textContent = local ? 'Cargá tu mail, WhatsApp y redes en el panel para que aparezcan acá.' : 'Muy pronto, los datos de contacto.';
+}
+actualizarVideos(videos);
+actualizarContacto(contacto);
+if (local && location.protocol !== 'file:' && 'BroadcastChannel' in window) {
+  const canal = new BroadcastChannel('savarella-preview');
+  canal.onmessage = ({data}) => {
+    actualizarVideos(data.videos);
+    actualizarContacto(data.contacto);
+  };
+}
 $('anio').textContent = new Date().getFullYear();
 }
 
