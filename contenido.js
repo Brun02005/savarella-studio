@@ -1,6 +1,6 @@
 window.CONTENIDO = {
   "contacto": {
-    "email": "",
+    "email": "brunosavarella@gmail.com",
     "whatsapp": "",
     "instagram": "savarella_bruno",
     "tiktok": "",
@@ -49,9 +49,9 @@ window.CONTENIDO = {
       "tapa": "media/podcast-clip.jpg"
     },
     {
-      "titulo": "Bajo hielo (concepto)",
+      "titulo": "Bajo hielo ",
       "categoria": "Publicidad",
-      "descripcion": "Pieza conceptual hecha con IA, sin relación con la marca Coca-Cola ni encargada por ella.",
+      "descripcion": "Pieza conceptual hecha con IA",
       "formato": "vertical",
       "archivo": "media/lata-hielo.mp4",
       "tapa": "media/lata-hielo.jpg"
@@ -83,7 +83,7 @@ window.CONTENIDO = {
     {
       "titulo": "La última estación",
       "categoria": "Ficción",
-      "descripcion": "Tráiler de una película que no existe, hecho con IA.",
+      "descripcion": "Tráiler de una película  hecho con IA.",
       "formato": "cine",
       "archivo": "media/trailer.mp4",
       "tapa": "media/trailer.jpg"
