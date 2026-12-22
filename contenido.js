@@ -41,6 +41,30 @@ window.CONTENIDO = {
       "tapa": "media/panaderia-la-tota.jpg"
     },
     {
+      "titulo": "Mica y el fardo, parte 1",
+      "categoria": "Animación",
+      "descripcion": "Primer capítulo de una serie animada para DeltaCompras. Historia y personajes de ficción.",
+      "formato": "vertical",
+      "archivo": "media/delta-serie-fardo.mp4",
+      "tapa": "media/delta-serie-fardo.jpg"
+    },
+    {
+      "titulo": "Restos de obra",
+      "categoria": "Animación",
+      "descripcion": "Reel animado para A&M Piscinas sobre la primera limpieza de una pileta.",
+      "formato": "vertical",
+      "archivo": "media/aym-restos-de-obra.mp4",
+      "tapa": "media/aym-restos-de-obra.jpg"
+    },
+    {
+      "titulo": "Acá vs. Paraguay",
+      "categoria": "Animación",
+      "descripcion": "Comparación de precios animada para DeltaCompras. Precios de referencia de diciembre de 2026.",
+      "formato": "vertical",
+      "archivo": "media/delta-aca-vs-paraguay.mp4",
+      "tapa": "media/delta-aca-vs-paraguay.jpg"
+    },
+    {
       "titulo": "Hacete acordar",
       "categoria": "Podcast",
       "descripcion": "Clip de podcast para redes. Personaje ficticio hecho con IA.",
