@@ -8,29 +8,37 @@ window.CONTENIDO = {
   },
   "videos": [
     {
-      "titulo": "Gambeta nocturna",
-      "categoria": "Redes",
-      "descripcion": "",
-      "formato": "vertical",
-      "archivo": "media/hf-20261221-170038-11cc44cf-33ab-4a07-89df-f0a174b57aa7-mxxpl717.mp4",
-      "tapa": "media/hf-20261221-170038-11cc44cf-33ab-4a07-89df-f0a174b57aa7-mxxpl739.jpg",
+      "titulo": "Reel del estudio",
+      "categoria": "Reel",
+      "descripcion": "Una selección de piezas conceptuales del estudio, hechas con IA.",
+      "formato": "horizontal",
+      "archivo": "media/reel-estudio.mp4",
+      "tapa": "media/reel-estudio.jpg",
       "destacado": true
     },
     {
-      "titulo": "El último swing",
-      "categoria": "Redes",
-      "descripcion": "",
-      "formato": "vertical",
-      "archivo": "media/hf-20261221-171810-8ac0cecc-f365-4423-8a0a-cdf5235cb98a-mxxpl1iz.mp4",
-      "tapa": "media/hf-20261221-171810-8ac0cecc-f365-4423-8a0a-cdf5235cb98a-mxxpl1ps.jpg"
+      "titulo": "El cadete",
+      "categoria": "Ficción",
+      "descripcion": "Mini historia con un mismo personaje en cinco lugares. Hecha con IA.",
+      "formato": "horizontal",
+      "archivo": "media/el-cadete.mp4",
+      "tapa": "media/el-cadete.jpg"
     },
     {
       "titulo": "Amanecer en los Andes",
       "categoria": "Publicidad",
       "descripcion": "Film de marca. Pieza conceptual hecha con IA.",
       "formato": "horizontal",
-      "archivo": "media/andes.mp4",
-      "tapa": "media/andes.jpg"
+      "archivo": "media/andes-1080.mp4",
+      "tapa": "media/andes-1080.jpg"
+    },
+    {
+      "titulo": "Panadería La Tota",
+      "categoria": "Publicidad",
+      "descripcion": "Aviso para redes. Negocio y oferta ficticios. Pieza conceptual hecha con IA.",
+      "formato": "vertical",
+      "archivo": "media/panaderia-la-tota.mp4",
+      "tapa": "media/panaderia-la-tota.jpg"
     },
     {
       "titulo": "Hacete acordar",
