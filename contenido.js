@@ -25,6 +25,22 @@ window.CONTENIDO = {
       "tapa": "media/el-cadete.jpg"
     },
     {
+      "titulo": "El jefe",
+      "categoria": "Ficción",
+      "descripcion": "Sketch de comedia hecho con IA.",
+      "formato": "clasico",
+      "archivo": "media/jefe-gato.mp4",
+      "tapa": "media/jefe-gato.jpg"
+    },
+    {
+      "titulo": "Malambo",
+      "categoria": "Ficción",
+      "descripcion": "Film de danza hecho con IA. Bailarín ficticio.",
+      "formato": "cine",
+      "archivo": "media/malambo.mp4",
+      "tapa": "media/malambo.jpg"
+    },
+    {
       "titulo": "Amanecer en los Andes",
       "categoria": "Publicidad",
       "descripcion": "Film de marca. Pieza conceptual hecha con IA.",
@@ -39,6 +55,38 @@ window.CONTENIDO = {
       "formato": "vertical",
       "archivo": "media/panaderia-la-tota.mp4",
       "tapa": "media/panaderia-la-tota.jpg"
+    },
+    {
+      "titulo": "Lluvia en bici",
+      "categoria": "Animación",
+      "descripcion": "Corto de animación hecho con IA.",
+      "formato": "vertical",
+      "archivo": "media/lluvia-en-bici.mp4",
+      "tapa": "media/lluvia-en-bici.jpg"
+    },
+    {
+      "titulo": "Casa en las sierras",
+      "categoria": "Publicidad",
+      "descripcion": "Film inmobiliario. Pieza conceptual hecha con IA.",
+      "formato": "horizontal",
+      "archivo": "media/casa-sierras.mp4",
+      "tapa": "media/casa-sierras.jpg"
+    },
+    {
+      "titulo": "Zapatilla",
+      "categoria": "Publicidad",
+      "descripcion": "Comercial de producto. Pieza conceptual hecha con IA.",
+      "formato": "vertical",
+      "archivo": "media/zapatilla.mp4",
+      "tapa": "media/zapatilla.jpg"
+    },
+    {
+      "titulo": "Café en miniatura",
+      "categoria": "Animación",
+      "descripcion": "Animación 3D hecha con IA.",
+      "formato": "cuadrado",
+      "archivo": "media/cafe-miniatura.mp4",
+      "tapa": "media/cafe-miniatura.jpg"
     },
     {
       "titulo": "Restos de obra",

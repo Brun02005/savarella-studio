@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const { contacto = {}, videos = [] } = window.CONTENIDO || {};
 const local = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const FORMATOS = { horizontal: 16 / 9, vertical: 9 / 16, cuadrado: 1, retrato: 3 / 4, cine: 21 / 9 };
+const FORMATOS = { horizontal: 16 / 9, vertical: 9 / 16, cuadrado: 1, retrato: 3 / 4, cine: 21 / 9, clasico: 4 / 3 };
 const el = (tag, props = {}, ...hijos) => {
   const n = Object.assign(document.createElement(tag), props);
   n.append(...hijos);
