@@ -72,7 +72,7 @@ sup { margin-left:.5em; vertical-align:top; font:500 .37em/1.5 "Inter Tight",Ari
 .obra { display:block; text-align:left; align-self:start }
 .tapa { position:relative; display:grid; place-items:center; aspect-ratio:4/5; background:#282824; overflow:hidden; border-radius:5px; isolation:isolate }
 .tapa img,.tapa video,.impreso { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .6s cubic-bezier(.21,.8,.32,1) }
-.tapa .circulo { position:absolute; bottom:5%; right:6%; background:var(--papel); border-color:transparent }
+.tapa .circulo { position:absolute; z-index:1; bottom:5%; right:6%; background:var(--papel); border-color:transparent }
 .tapa .circulo svg:not(.diagonal) { width:17px }
 .titulo { display:block; margin:17px 0 2px; font-size:clamp(22px,1.8vw,31px); line-height:1.15; letter-spacing:-.035em; font-weight:580 }
 small { font-size:16px; font-weight:450; color:var(--gris) }
@@ -87,6 +87,22 @@ small { font-size:16px; font-weight:450; color:var(--gris) }
 .membrete svg { width:7.5cqw; height:7.5cqw }
 .s { width:91%; height:auto; aspect-ratio:52/44; align-self:center }
 .pie-afiche { width:71%; font:600 2.5cqw/1 var(--mono); text-transform:uppercase }
+/* Motion Graphics */
+#motion-graphics {
+  display:grid; grid-template-columns:39% 1fr; gap:5%; align-items:center;
+  background:var(--tinta); color:var(--papel); border:0;
+}
+.intro-motion h2 { font-size:clamp(58px,6.5vw,112px); line-height:.93; letter-spacing:-.055em }
+.intro-motion .estrella { width:.57em; height:.57em; margin-left:.08em; vertical-align:.31em }
+.intro-motion p { color:#d2d2cd; max-width:32ch; margin:28px 0 32px; font-size:clamp(18px,1.46vw,25px); font-weight:430; line-height:1.36 }
+.intro-motion .boton { background:var(--naranja); color:var(--tinta) }
+#piezas-motion { display:grid; grid-template-columns:repeat(2,1fr); gap:32px clamp(14px,1.6vw,28px) }
+#piezas-motion .obra { display:grid; grid-template-columns:1fr auto; align-items:center; row-gap:16px }
+#piezas-motion .tapa { grid-column:1/-1; width:100%; aspect-ratio:9/16; outline:1px solid #ffffff36; outline-offset:-1px }
+#piezas-motion .titulo { margin:0 }
+#piezas-motion .circulo { border-color:#ffffff70 }
+#piezas-motion .circulo svg { width:17px }
+#piezas-motion .obra:focus-visible { outline-color:var(--naranja) }
 .columnas { display:grid; grid-template-columns:39% 1fr; gap:5% }
 .columnas h2 { max-width:7.5em }
 details { border-bottom:1px solid var(--linea); padding-block:26px }
@@ -135,11 +151,17 @@ dialog::backdrop { background:#0a0a09cc }
 @media(hover:hover) {
   .boton:hover,.circulo:hover,#reel:hover .circulo,#filtros button:hover,.obra:hover .circulo { background:var(--naranja); border-color:var(--naranja); color:var(--tinta) }
   .contacto:hover,.obra:hover .afiche .circulo { background:var(--tinta); border-color:var(--tinta); color:var(--papel) }
-  #contacto .boton:hover { background:var(--papel); color:var(--tinta) }
+  #contacto .boton:hover,.intro-motion .boton:hover { background:var(--papel); color:var(--tinta) }
   nav a:hover::after { transform:scaleX(1) }
   .obra:hover :is(img,.impreso) { transform:scale(1.045) }
   .estrella:hover { transform:rotate(90deg) }
   footer a:hover { text-decoration:underline; text-underline-offset:4px }
+}
+@media(min-width:821px) and (max-width:1080px) {
+  header { grid-template-columns:auto 1fr auto; gap:15px }
+  nav { justify-content:center; gap:2vw; font-size:15px }
+  .contacto { padding-inline:14px; gap:10px }
+  .logo { font-size:19px }
 }
 @media(max-width:1000px) {
   .portada { padding-block:6vw }
@@ -167,6 +189,13 @@ dialog::backdrop { background:#0a0a09cc }
   .contacto { min-height:40px; gap:8px; font-size:15px }
   #reel { gap:8px }
   .columnas { grid-template-columns:1fr; gap:40px }
+  #motion-graphics { grid-template-columns:1fr; gap:36px }
+  .intro-motion h2 { font-size:clamp(52px,12vw,84px) }
+  .intro-motion p { margin:20px 0 24px; max-width:42ch }
+  #piezas-motion .obra { row-gap:12px }
+  #piezas-motion .titulo { font-size:clamp(19px,4vw,26px) }
+  #piezas-motion .circulo { width:34px; height:34px }
+  #piezas-motion .circulo svg { width:14px }
   .columnas h2 { max-width:none }
   .revelado { margin:32px auto 0; max-width:260px }
 }

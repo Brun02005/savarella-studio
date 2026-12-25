@@ -100,6 +100,7 @@ function enlace(url) {
 
 // La pieza de identidad es parte del sitio. Los videos se administran desde el panel.
 const identidad = { titulo: 'Savarella Studio', categoria: 'Identidad', descripcion: 'Identidad del estudio. El símbolo parte de la S de Savarella, dividida en dos trazos que sugieren movimiento.' };
+const categoriaMotion = 'Motion Graphics';
 let lista, enVisor;
 function tarjeta(v) {
   if (v === identidad) {
@@ -133,6 +134,7 @@ function tarjeta(v) {
     function parar() {
       clearTimeout(timer);
       if (!previa) return;
+      previa.onplaying = null;
       previa.pause();
       previa.remove();
       previa = null;
@@ -141,7 +143,7 @@ function tarjeta(v) {
       timer = setTimeout(() => {
         if (!n.isConnected) return;
         previa = el('video', { src: v.archivo, muted: true, loop: true, playsInline: true });
-        previa.onplaying = () => { if (previa) tapa.insertBefore(previa, boton); };
+        previa.onplaying = () => { if (previa) tapa.append(previa); };
         previa.play().catch(() => {});
       }, 300);
     });
@@ -158,7 +160,19 @@ function mostrar(cat) {
   for (const b of $('filtros').children) b.setAttribute('aria-pressed', b.value === cat);
 }
 function actualizarVideos(videos) {
-  lista = [identidad, ...videos];
+  const obras = videos.map(v => v.categoria?.trim().toLowerCase() === 'motion graphics'
+    ? { ...v, categoria: categoriaMotion } : v);
+  lista = [identidad, ...obras];
+  const motion = obras.filter(v => v.categoria === categoriaMotion);
+  $('enlace-motion').hidden = $('motion-graphics').hidden = !motion.length;
+  $('piezas-motion').querySelectorAll('video').forEach(v => v.pause());
+  $('piezas-motion').replaceChildren(...motion.map(v => {
+    const pieza = tarjeta(v);
+    pieza.setAttribute('aria-label', (pieza.href ? 'Abrir ' : 'Reproducir ') + v.titulo);
+    pieza.querySelector('small').remove();
+    pieza.append(pieza.querySelector('.circulo'));
+    return pieza;
+  }));
   const activo = $('filtros').querySelector('[aria-pressed=true]')?.value;
   const cats = [...new Set(lista.map(v => v.categoria).filter(Boolean))];
   const opciones = cats.length > 1 ? ['', ...cats] : [];

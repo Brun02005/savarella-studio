@@ -25,6 +25,22 @@ window.CONTENIDO = {
       "tapa": "media/el-cadete.jpg"
     },
     {
+      "titulo": "Cromo",
+      "categoria": "Motion Graphics",
+      "descripcion": "Dos piezas de metal giran y encajan para formar la S del estudio. Animación 3D y diseño sonoro.",
+      "formato": "vertical",
+      "archivo": "media/motion-cromo.mp4",
+      "tapa": "media/motion-cromo.jpg"
+    },
+    {
+      "titulo": "Pulso",
+      "categoria": "Motion Graphics",
+      "descripcion": "La tipografía marca el ritmo de «Tu marca se mueve» entre clics y golpes de papel.",
+      "formato": "vertical",
+      "archivo": "media/motion-pulso.mp4",
+      "tapa": "media/motion-pulso.jpg"
+    },
+    {
       "titulo": "El jefe",
       "categoria": "Ficción",
       "descripcion": "Sketch de comedia hecho con IA.",

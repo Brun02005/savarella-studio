@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Savarella Studio — Diseño gráfico y video con IA</title>
-  <meta name="description" content="Estudio de diseño gráfico y producción de video con IA. Identidad visual, campañas y contenido para redes. Conocé los trabajos de Savarella Studio.">
-  <meta property="og:title" content="Savarella Studio — Diseño gráfico y video con IA">
+  <title>Savarella Studio — Diseño gráfico, Motion Graphics y video con IA</title>
+  <meta name="description" content="Estudio de diseño gráfico, motion graphics y video con IA. Identidad visual, campañas y contenido para redes. Conocé los trabajos de Savarella Studio.">
+  <meta property="og:title" content="Savarella Studio — Diseño gráfico, Motion Graphics y video con IA">
   <meta property="og:description" content="Identidad visual, campañas y contenido para redes. Conocé el trabajo del estudio.">
   <meta name="theme-color" content="#f8f8f5">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44'%3E%3Crect width='48' height='44' rx='9' fill='%23ff501b'/%3E%3Cpath transform='translate(4 5) scale(.77)' d='M51 1H20C10 1 6 7 4 15L2.5 21H33l7.5-7.5H16l2.5-2.5h22.5ZM1 43h31c10 0 14-6 16-14l1.5-6H19l-7.5 7.5H36L33.5 33H11Z'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="estilos.css?v=9b3926e7aa9c">
 </head>
 <body id="inicio">
 <svg xmlns="http://www.w3.org/2000/svg" class="simbolos" aria-hidden="true">
@@ -28,7 +28,7 @@
 <header class="banda">
   <a class="logo" href="#inicio"><svg aria-hidden="true"><use href="#marca"/></svg>Savarella Studio</a>
   <nav id="menu" aria-label="Principal">
-    <a href="#trabajos">Trabajos</a><a href="#servicios">Servicios</a><a href="#proceso">Proceso</a>
+    <a href="#trabajos">Trabajos</a><a id="enlace-motion" href="#motion-graphics">Motion Graphics</a><a href="#servicios">Servicios</a><a href="#proceso">Proceso</a>
   </nav>
   <a class="boton contacto" href="#contacto">Hablemos <svg class="diagonal" aria-hidden="true"><use href="#flecha"/></svg></a>
   <button class="hamburguesa" aria-label="Menú" aria-expanded="false" aria-controls="menu"><span></span></button>
@@ -37,7 +37,7 @@
   <section class="portada banda" aria-labelledby="nombre">
     <div class="intro">
       <h1 id="nombre">Savarella<br>Studio<svg aria-hidden="true" class="estrella"><use href="#sol"/></svg></h1>
-      <p>Diseño gráfico y videos con IA para marcas que quieren una identidad propia.</p>
+      <p>Diseño gráfico, motion graphics y video con IA para marcas con identidad propia.</p>
       <div class="acciones">
         <a class="boton" href="#trabajos">Ver trabajos <svg class="abajo" aria-hidden="true"><use href="#flecha"/></svg></a>
         <button id="reel" hidden><span class="circulo"><svg aria-hidden="true"><use href="#play"/></svg></span>Ver reel</button>
@@ -77,12 +77,24 @@
       </button>
     </template>
   </section>
+  <section class="banda seccion" id="motion-graphics" aria-labelledby="titulo-motion">
+    <div class="intro-motion">
+      <h2 id="titulo-motion">Motion<br>Graphics<svg aria-hidden="true" class="estrella"><use href="#sol"/></svg></h2>
+      <p>Animo logos y tipografías al ritmo del sonido. Mirá cómo se mueve la identidad de Savarella Studio.</p>
+      <a class="boton" href="#contacto">Animemos tu marca <svg class="diagonal" aria-hidden="true"><use href="#flecha"/></svg></a>
+    </div>
+    <div id="piezas-motion"></div>
+  </section>
   <section id="servicios" class="banda seccion columnas">
     <h2>Servicios</h2>
     <div class="lista">
       <details open>
         <summary>Identidad visual</summary>
         <p>Diseño el logo, la paleta y el sistema tipográfico de tu marca. Te entrego una guía para aplicarlos en tus piezas gráficas y digitales.</p>
+      </details>
+      <details>
+        <summary>Motion Graphics</summary>
+        <p>Transformo tu logo, tus colores y tus palabras en animaciones 2D y 3D para redes, presentaciones y campañas. Diseño el movimiento y el sonido de cada pieza.</p>
       </details>
       <details>
         <summary>Campañas y anuncios</summary>
@@ -132,8 +144,8 @@
   </div>
   <div id="marco"></div>
 </dialog>
-<script src="contenido.js?v=3cd41f76785c"></script>
-<script src="sitio.js"></script>
+<script src="contenido.js?v=7b45f7dd1a59"></script>
+<script src="sitio.js?v=5966756f559a"></script>
 <script src="cromo.js"></script>
 </body>
 </html>
