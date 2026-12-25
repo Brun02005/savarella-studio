@@ -65,6 +65,38 @@ window.CONTENIDO = {
       "tapa": "media/motion-prisma.jpg"
     },
     {
+      "titulo": "Marea",
+      "categoria": "Motion Graphics",
+      "descripcion": "La S se pliega con la tela. Una ráfaga de viento cambia el naranja por negro y después por marfil.",
+      "formato": "vertical",
+      "archivo": "media/motion-marea.mp4",
+      "tapa": "media/motion-marea.jpg"
+    },
+    {
+      "titulo": "Módulo",
+      "categoria": "Motion Graphics",
+      "descripcion": "Una ola recorre 405 cubos. Con cada giro, la S pasa del cromo al naranja al ritmo de los clics.",
+      "formato": "vertical",
+      "archivo": "media/motion-modulo.mp4",
+      "tapa": "media/motion-modulo.jpg"
+    },
+    {
+      "titulo": "Surco",
+      "categoria": "Motion Graphics",
+      "descripcion": "La S gira en la etiqueta de un vinilo. La tipografía sigue el pulso de una base original.",
+      "formato": "vertical",
+      "archivo": "media/motion-surco.mp4",
+      "tapa": "media/motion-surco.jpg"
+    },
+    {
+      "titulo": "Mercurio",
+      "categoria": "Motion Graphics",
+      "descripcion": "La S se funde en gotas de metal líquido que vuelven a unirse para recuperar la forma del símbolo.",
+      "formato": "vertical",
+      "archivo": "media/motion-mercurio.mp4",
+      "tapa": "media/motion-mercurio.jpg"
+    },
+    {
       "titulo": "El jefe",
       "categoria": "Ficción",
       "descripcion": "Sketch de comedia hecho con IA.",
