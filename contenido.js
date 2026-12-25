@@ -41,6 +41,30 @@ window.CONTENIDO = {
       "tapa": "media/motion-pulso.jpg"
     },
     {
+      "titulo": "Órbita",
+      "categoria": "Motion Graphics",
+      "descripcion": "Cuatro anillos de metal giran alrededor de la S y se alinean con el último golpe de sonido.",
+      "formato": "vertical",
+      "archivo": "media/motion-orbita.mp4",
+      "tapa": "media/motion-orbita.jpg"
+    },
+    {
+      "titulo": "Eco",
+      "categoria": "Motion Graphics",
+      "descripcion": "Tipografía cinética para «Que tu marca haga eco». Las letras dejan un rastro con cada golpe.",
+      "formato": "vertical",
+      "archivo": "media/motion-eco.mp4",
+      "tapa": "media/motion-eco.jpg"
+    },
+    {
+      "titulo": "Prisma",
+      "categoria": "Motion Graphics",
+      "descripcion": "Un vidrio acanalado fragmenta la S en franjas de luz y color. El símbolo vuelve a verse entero cuando el vidrio se retira.",
+      "formato": "vertical",
+      "archivo": "media/motion-prisma.mp4",
+      "tapa": "media/motion-prisma.jpg"
+    },
+    {
       "titulo": "El jefe",
       "categoria": "Ficción",
       "descripcion": "Sketch de comedia hecho con IA.",

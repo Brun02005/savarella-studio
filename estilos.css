@@ -233,6 +233,26 @@ dialog::backdrop { background:#0a0a09cc }
   #filtros button { padding:0 12px }
   footer { font-size:13px }
 }
+/* La colección completa comparte una fila en pantallas grandes. */
+@media(min-width:1001px) {
+  #motion-graphics:has(#piezas-motion > :nth-child(3)) { grid-template-columns:1fr; gap:44px }
+  .intro-motion:has(+ #piezas-motion > :nth-child(3)) { display:grid; grid-template-columns:1fr auto; align-items:center; gap:16px 5% }
+  .intro-motion:has(+ #piezas-motion > :nth-child(3)) br { display:none }
+  .intro-motion:has(+ #piezas-motion > :nth-child(3)) p { grid-area:2/1; margin:0; max-width:60ch }
+  .intro-motion:has(+ #piezas-motion > :nth-child(3)) .boton { grid-area:1/2/3; align-self:end }
+  #piezas-motion:has(> :nth-child(3)) { grid-template-columns:repeat(auto-fit,minmax(17%,1fr)) }
+  #piezas-motion .circulo { width:38px; height:38px }
+}
+@media(min-width:701px) and (max-width:1000px) {
+  #motion-graphics:has(#piezas-motion > :nth-child(3)) { grid-template-columns:repeat(3,1fr); gap:30px 16px }
+  #piezas-motion:has(> :nth-child(3)) { display:contents }
+  #motion-graphics .intro-motion h2 { font-size:5.9vw }
+  .intro-motion p { margin:18px 0; font-size:16px }
+  .intro-motion .boton { min-height:44px; padding-inline:14px; gap:10px; font-size:15px }
+}
+@media(max-width:700px) {
+  #piezas-motion .obra:last-child:nth-child(odd) { grid-column:1/-1; justify-self:center; width:calc(50% - 7px) }
+}
 @media(prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto }
   *,*::before,*::after { transition:none!important; animation:none!important }
