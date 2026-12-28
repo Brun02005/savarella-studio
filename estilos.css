@@ -273,7 +273,7 @@ dialog::backdrop { background:#0a0a09cc }
 .entrada p { font-size:clamp(18px,1.5vw,25px); line-height:1.25; max-width:13em; flex:none }
 .entrada b { display:block; font-size:2.1em; line-height:1; letter-spacing:-.045em; font-weight:620; color:#c93505 }
 .planes { display:grid; grid-template-columns:repeat(3,1fr) }
-.paquete { --p:clamp(20px,2.6vw,48px); display:grid; grid-template-rows:subgrid; grid-row:span 6; padding-bottom:var(--p) }
+.paquete { --p:clamp(20px,2.6vw,48px); display:grid; grid-template-rows:subgrid; grid-row:span 7; padding-bottom:var(--p) }
 .paquete > :not(.escena) { margin-inline:var(--p) }
 .base { background:#e9e8e1 }
 .cara { background:var(--tinta); color:var(--papel) }
@@ -295,8 +295,9 @@ dialog::backdrop { background:#0a0a09cc }
 .antes em { font:italic 17px Arial,sans-serif; color:#000 }
 @keyframes comparar { 0%,18% { clip-path:inset(0 0 0 0) } 48%,82% { clip-path:inset(0 100% 0 0) } 100% { clip-path:inset(0 0 0 0) } }
 .paquete h3 { margin-top:var(--p); font-size:clamp(18px,1.4vw,23px); letter-spacing:-.02em; font-weight:600 }
-.gancho { margin-top:12px; font-size:clamp(28px,3.2vw,60px); font-weight:610; line-height:.98; letter-spacing:-.047em; text-wrap:balance }
-.paquete ul { list-style:none; margin-block:28px; padding:0 }
+.gancho { margin-top:12px; font-size:clamp(27px,2.85vw,54px); font-weight:610; line-height:.98; letter-spacing:-.047em; text-wrap:balance }
+.explica { margin-top:16px; font-size:clamp(17px,1.32vw,22px); line-height:1.36; font-weight:450; max-width:36ch }
+.paquete ul { list-style:none; margin-block:26px; padding:0 }
 .paquete li { margin:0; padding:12px 0; border-top:1px solid #0003; font-size:clamp(16px,1.2vw,20px); line-height:1.3 }
 .cara li { border-color:#fff3 }
 .paquete li::before { content:none }
@@ -326,7 +327,7 @@ dialog::backdrop { background:#0a0a09cc }
   .paquete { --p:max(5vw,20px); display:block; padding-bottom:44px }
   .paquete h3 { padding-top:28px; margin-top:0 }
   .escena { height:min(112vw,620px) }
-  .gancho { font-size:clamp(40px,11vw,64px) }
+  .gancho { font-size:clamp(36px,9.6vw,58px) }
   .precio { font-size:clamp(56px,16vw,88px) }
   .antes b { font-size:15vw } .antes i { font-size:8.5vw } .antes > span { font-size:5.4vw }
 }
