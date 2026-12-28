@@ -3,7 +3,7 @@ window.CONTENIDO = {
     "email": "brunosavarella@gmail.com",
     "whatsapp": "5493513394942",
     "instagram": "savarellastudio",
-    "tiktok": "",
+    "tiktok": "savarellastudio",
     "youtube": ""
   },
   "videos": [
