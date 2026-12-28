@@ -1,8 +1,8 @@
 window.CONTENIDO = {
   "contacto": {
     "email": "brunosavarella@gmail.com",
-    "whatsapp": "",
-    "instagram": "savarella_bruno",
+    "whatsapp": "5493513394942",
+    "instagram": "savarellastudio",
     "tiktok": "",
     "youtube": ""
   },

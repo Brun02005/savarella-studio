@@ -240,6 +240,36 @@ function actualizarContacto(contacto) {
   }));
   if (!vias.length) $('vias').textContent = local ? 'Cargá tu mail, WhatsApp y redes en el panel para que aparezcan acá.' : 'Muy pronto, los datos de contacto.';
 }
+/* ---------- Paquetes ---------- */
+// Los videos se cargan recién cuando el panel está por verse.
+if (!quieto && !navigator.connection?.saveData) {
+  const observador = new IntersectionObserver(entradas => {
+    for (const { target: v, isIntersecting } of entradas) {
+      if (!isIntersecting) { v.pause(); continue; }
+      if (!v.src) v.src = v.dataset.src;
+      v.play().catch(() => {});
+    }
+  }, { rootMargin: '150px' });
+  document.querySelectorAll('.escena video').forEach(v => observador.observe(v));
+}
+
+/* ---------- Pagos ---------- */
+// Un botón aparece solo si pagos.js tiene un link válido de Mercado Pago.
+function linkDePago(url) {
+  try {
+    const u = new URL(url);
+    return u.protocol === 'https:' && /(^|\.)(mpago\.(la|ar)|mercadopago\.com\.ar)$/.test(u.hostname) ? u.href : '';
+  } catch { return ''; }
+}
+let hayPagos = false;
+for (const boton of document.querySelectorAll('[data-pago]')) {
+  const href = linkDePago(window.PAGOS?.[boton.dataset.pago]);
+  if (!href) continue;
+  boton.href = href;
+  boton.hidden = false;
+  hayPagos = true;
+}
+$('nota-pago').hidden = $('arrepentimiento').hidden = !hayPagos;
 actualizarVideos(videos);
 actualizarContacto(contacto);
 if (local && location.protocol !== 'file:' && 'BroadcastChannel' in window) {

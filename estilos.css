@@ -266,3 +266,73 @@ dialog::backdrop { background:#0a0a09cc }
 #movimiento { border-color:transparent; margin-right:2px }
 #movimiento svg { width:17px; height:17px }
 #movimiento:not(.pausado) use,#movimiento.pausado path { display:none }
+/* Paquetes: cada panel muestra lo que vende. */
+#paquetes { padding-bottom:clamp(40px,4vw,70px) }
+.entrada { display:flex; justify-content:space-between; align-items:end; gap:32px; margin-bottom:clamp(36px,4vw,70px) }
+.entrada h2 { font-size:clamp(46px,7.6vw,132px); line-height:.92; letter-spacing:-.052em; font-weight:620; max-width:8.6em }
+.entrada p { font-size:clamp(18px,1.5vw,25px); line-height:1.25; max-width:13em; flex:none }
+.entrada b { display:block; font-size:2.1em; line-height:1; letter-spacing:-.045em; font-weight:620; color:#c93505 }
+.planes { display:grid; grid-template-columns:repeat(3,1fr) }
+.paquete { --p:clamp(20px,2.6vw,48px); display:grid; grid-template-rows:subgrid; grid-row:span 6; padding-bottom:var(--p) }
+.paquete > :not(.escena) { margin-inline:var(--p) }
+.base { background:#e9e8e1 }
+.cara { background:var(--tinta); color:var(--papel) }
+.mov { background:var(--naranja) }
+.escena { position:relative; height:clamp(380px,41vw,720px); overflow:hidden; background:#282824 }
+.escena :is(img,video) { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.comparar img { object-position:50% 0 }
+.etiqueta { position:absolute; top:16px; z-index:2; padding:7px 13px; border-radius:99px; background:var(--papel); color:var(--tinta); font-size:14px; font-weight:600; line-height:1.2 }
+.abajo-der { top:auto; bottom:16px }
+.nota { top:auto; bottom:16px; left:16px }
+.izq { left:16px } .der { right:16px }
+.mosaico { display:grid; grid-template-columns:1fr 1fr; background:none }
+.mosaico > div { position:relative; overflow:hidden }
+.mosaico .etiqueta { top:12px; left:12px }
+.antes { position:absolute; inset:0; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:20px; text-align:center; color:#1522c9; background:repeating-conic-gradient(from 0deg at 50% 45%,#ffe600 0 12deg,#ffc400 0 24deg); clip-path:inset(0 50% 0 0); animation:comparar 7s ease-in-out infinite }
+.antes b { font:900 clamp(34px,4.6vw,78px)/1 Impact,"Arial Black",sans-serif; color:#e10600; -webkit-text-stroke:2px #fff; transform:rotate(-7deg); text-shadow:4px 4px 0 #0007 }
+.antes i { font:italic 700 clamp(24px,2.7vw,46px)/1.05 "Comic Sans MS","Times New Roman",serif; color:#0a7a20 }
+.antes > span { font:700 clamp(18px,1.7vw,28px)/1.15 "Times New Roman",serif; text-transform:uppercase; text-decoration:underline }
+.antes em { font:italic 17px Arial,sans-serif; color:#000 }
+@keyframes comparar { 0%,18% { clip-path:inset(0 0 0 0) } 48%,82% { clip-path:inset(0 100% 0 0) } 100% { clip-path:inset(0 0 0 0) } }
+.paquete h3 { margin-top:var(--p); font-size:clamp(18px,1.4vw,23px); letter-spacing:-.02em; font-weight:600 }
+.gancho { margin-top:12px; font-size:clamp(28px,3.2vw,60px); font-weight:610; line-height:.98; letter-spacing:-.047em; text-wrap:balance }
+.paquete ul { list-style:none; margin-block:28px; padding:0 }
+.paquete li { margin:0; padding:12px 0; border-top:1px solid #0003; font-size:clamp(16px,1.2vw,20px); line-height:1.3 }
+.cara li { border-color:#fff3 }
+.paquete li::before { content:none }
+.precio { font-size:clamp(46px,5vw,90px); font-weight:640; line-height:1; letter-spacing:-.055em; white-space:nowrap }
+.precio small { font-size:max(.27em,16px); font-weight:560; letter-spacing:-.02em; color:inherit }
+.plazo { margin-top:10px; font-size:clamp(16px,1.2vw,20px); font-weight:560 }
+.compra { display:flex; flex-wrap:wrap; gap:10px; align-self:start; margin-top:26px }
+.compra .boton[hidden] { display:none }
+.cara .boton { background:var(--papel); color:var(--tinta) }
+.base .pagar,.cara .pagar { background:var(--naranja); color:var(--tinta) }
+.pagar:not([hidden]) + .boton { background:none; border:1px solid; color:inherit }
+.condiciones { margin-top:32px; max-width:76ch; color:var(--gris); font-size:16px; font-weight:430 }
+.condiciones p+p { margin-top:10px }
+@media(hover:hover) {
+  .base .boton:hover,.pagar:not([hidden]) + .boton:hover { background:var(--tinta); color:var(--papel) }
+  .base .boton:not(.pagar):hover { background:var(--naranja); color:var(--tinta) }
+  .cara .boton:hover { background:var(--naranja); color:var(--tinta) }
+  .cara .pagar:hover,.mov .boton:hover { background:var(--papel); color:var(--tinta) }
+}
+@media(max-width:1000px) {
+  .compra .boton { padding-inline:18px; gap:10px }
+}
+@media(max-width:820px) {
+  .entrada { display:block }
+  .entrada p { margin-top:24px; max-width:none }
+  .planes { grid-template-columns:1fr }
+  .paquete { --p:max(5vw,20px); display:block; padding-bottom:44px }
+  .paquete h3 { padding-top:28px; margin-top:0 }
+  .escena { height:min(112vw,620px) }
+  .gancho { font-size:clamp(40px,11vw,64px) }
+  .precio { font-size:clamp(56px,16vw,88px) }
+  .antes b { font-size:15vw } .antes i { font-size:8.5vw } .antes > span { font-size:5.4vw }
+}
+@media(max-width:700px) {
+  footer { flex-wrap:wrap }
+}
+@media(prefers-reduced-motion:reduce) {
+  .antes { clip-path:inset(0 50% 0 0) }
+}
